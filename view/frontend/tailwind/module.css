@@ -1,0 +1,146 @@
+@source "../templates";
+
+/* Mage2Expert Live Chat – Hyvä styles (ported from the base module's Luma LESS) */
+.m2e-livechat {
+    position: fixed;
+    z-index: 50;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 10px;
+}
+
+.m2e-livechat--right {
+    right: 20px;
+    bottom: 20px;
+    align-items: flex-end;
+}
+
+.m2e-livechat--left {
+    left: 20px;
+    bottom: 20px;
+    align-items: flex-start;
+}
+
+.m2e-livechat--middle-right {
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    align-items: flex-end;
+}
+
+.m2e-livechat--middle-left {
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    align-items: flex-start;
+}
+
+.m2e-livechat__launcher {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    background: var(--m2e-livechat-color, #25d366);
+    color: #fff;
+    box-shadow: 0 2px 10px rgb(0 0 0 / 0.3);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.m2e-livechat__launcher img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+.m2e-livechat__launcher-icon {
+    width: 26px;
+    height: 26px;
+    fill: currentColor;
+}
+
+.m2e-livechat__panel {
+    width: 290px;
+    max-width: calc(100vw - 40px);
+    max-height: 70vh;
+    overflow-y: auto;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgb(0 0 0 / 0.25);
+}
+
+.m2e-livechat__header {
+    background: var(--m2e-livechat-color, #25d366);
+    color: #fff;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.m2e-livechat__title {
+    font-size: 15px;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.m2e-livechat__close {
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: #fff;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.15s ease;
+}
+
+.m2e-livechat__close:hover,
+.m2e-livechat__close:focus-visible {
+    background: rgb(255 255 255 / 0.2);
+}
+
+.m2e-livechat__welcome {
+    margin: 12px 16px 0;
+    font-size: 13px;
+    color: #555;
+}
+
+.m2e-livechat__channels {
+    list-style: none;
+    margin: 8px 0;
+    padding: 0;
+}
+
+.m2e-livechat__channel-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    text-decoration: none;
+}
+
+.m2e-livechat__channel-link:hover,
+.m2e-livechat__channel-link:focus-visible {
+    background: #f5f5f5;
+}
+
+.m2e-livechat__channel-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}

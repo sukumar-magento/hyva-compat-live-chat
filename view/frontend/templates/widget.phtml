@@ -1,0 +1,140 @@
+<?php
+/**
+ * Copyright © Mage2Expert. All rights reserved.
+ *
+ * Hyvä version of Mage2Expert_LiveChat::widget.phtml: same markup and settings, the RequireJS toggle
+ * script (Mage2Expert_LiveChat/js/livechat) is replaced by a CSP-safe Alpine.js component.
+ */
+declare(strict_types=1);
+
+/**
+ * @var \Mage2Expert\LiveChat\Block\Widget $block
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \Hyva\Theme\ViewModel\HyvaCsp $hyvaCsp
+ */
+
+if (!$block->isEnabled()) {
+    return;
+}
+
+$channels = $block->getChannels();
+if (!$channels) {
+    return;
+}
+
+// phpcs:disable Generic.Files.LineLength.TooLong
+$channelIcons = [
+    'phone' => '<path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.5 2.5.8 3.8.9.6 0 1 .5 1 1v3.6c0 .6-.5 1-1 1C10.6 21.5 2.5 13.4 2.5 3.9c0-.6.5-1 1-1H7c.6 0 1 .4 1 1 .1 1.3.4 2.6.9 3.8.1.3.1.7-.2 1l-2.1 2z"/>',
+    'email' => '<path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7 9-6H3z"/>',
+    'sms' => '<path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H8l-4 4V5a1 1 0 0 1 1-1z"/>',
+    'whatsapp' => '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-1.3-.5-2.4-1.3-3.2-2.6-.1-.2-.1-.4.1-.5.2-.2.4-.5.6-.7.2-.2.2-.4.1-.6-.1-.2-.6-1.5-.8-2-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.3s1 2.7 1.2 2.9c.1.2 1.9 2.9 4.6 4 2.3.9 2.7.7 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3z"/>',
+    'facebook' => '<path d="M13.5 21v-7h2.4l.4-2.8h-2.8V9.4c0-.8.2-1.4 1.4-1.4h1.5V5.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.8 1.3-3.8 3.8v2h-2.4v2.8h2.4v7z"/>',
+    'instagram' => '<path d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3zm9.25 2.25a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zm0 2a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/>',
+    'twitter' => '<path d="M21 5.9c-.7.3-1.5.6-2.3.7.8-.5 1.4-1.3 1.7-2.2-.8.5-1.7.8-2.6 1A3.8 3.8 0 0 0 11.4 9c0 .3 0 .6.1.9-3.2-.2-6.1-1.7-8-4.1-.3.6-.5 1.3-.5 2 0 1.4.7 2.6 1.8 3.3a3.8 3.8 0 0 1-1.7-.5c0 1.9 1.4 3.6 3.2 4-.6.1-1.2.2-1.8.1.5 1.6 2 2.8 3.8 2.8A7.6 7.6 0 0 1 3 18.8c1.7 1.1 3.7 1.7 5.9 1.7 7 0 10.9-5.9 10.9-11v-.5c.8-.5 1.5-1.2 2.2-2.1z"/>',
+    'teams' => '<path d="M16.5 7.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM12 8a2.8 2.8 0 1 0 0-5.5A2.8 2.8 0 0 0 12 8zm6 1.5h-3.4c-.5 0-.9.3-1.1.7a4.6 4.6 0 0 1 2 3.8V18c0 .3 0 .5-.1.8h3.1c.8 0 1.5-.7 1.5-1.5v-3.3a4.5 4.5 0 0 0-2-3.5zM12 9c-2.3 0-5 1.2-5 3.5V18c0 .8.7 1.5 1.5 1.5h7c.8 0 1.5-.7 1.5-1.5v-5.5c0-2.3-2.7-3.5-5-3.5z"/>',
+    'googlemap' => '<path d="M12 2c-4.1 0-7.5 3.4-7.5 7.5 0 5.6 6.5 11.7 7 12.2.3.2.7.2 1 0 .5-.5 7-6.6 7-12.2C19.5 5.4 16.1 2 12 2zm0 10.3a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6z"/>',
+];
+// phpcs:enable Generic.Files.LineLength.TooLong
+
+$position = str_replace('_', '-', $block->getPosition());
+$bgColor = $block->getBackgroundColor();
+$iconUrl = $block->getIconUrl();
+?>
+<div id="mage2expert-livechat"
+     class="m2e-livechat m2e-livechat--<?= $escaper->escapeHtmlAttr($position) ?>"
+     style="--m2e-livechat-color: <?= $escaper->escapeHtmlAttr($bgColor) ?>;"
+     x-data="mage2expertLiveChat"
+     x-on:keydown.escape.window="closeAndFocus">
+    <button type="button"
+            id="m2e-livechat-launcher"
+            class="m2e-livechat__launcher"
+            aria-haspopup="true"
+            aria-controls="m2e-livechat-panel"
+            x-ref="launcher"
+            x-bind:aria-expanded="ariaExpanded"
+            x-on:click="toggle"
+            title="<?= $escaper->escapeHtmlAttr($block->getTitle()) ?>">
+        <?php if ($iconUrl): ?>
+            <img src="<?= $escaper->escapeUrl($iconUrl) ?>" alt="<?= $escaper->escapeHtmlAttr($block->getTitle()) ?>"/>
+        <?php else: ?>
+            <svg class="m2e-livechat__launcher-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-4.3 3.6a.5.5 0 0 1-.8-.4V5a1 1 0 0 1 1-1z"/>
+            </svg>
+        <?php endif; ?>
+    </button>
+
+    <div id="m2e-livechat-panel"
+         class="m2e-livechat__panel"
+         role="dialog"
+         aria-labelledby="m2e-livechat-title"
+         x-ref="panel"
+         hidden>
+        <div class="m2e-livechat__header">
+            <strong id="m2e-livechat-title" class="m2e-livechat__title">
+                <?= $escaper->escapeHtml($block->getTitle()) ?>
+            </strong>
+            <button type="button"
+                    id="m2e-livechat-close"
+                    class="m2e-livechat__close"
+                    x-on:click="closeAndFocus"
+                    aria-label="<?= $escaper->escapeHtmlAttr(__('Close')) ?>">&times;</button>
+        </div>
+        <?php $welcome = $block->getWelcomeMessage(); ?>
+        <?php if ($welcome !== ''): ?>
+            <p class="m2e-livechat__welcome"><?= $escaper->escapeHtml($welcome) ?></p>
+        <?php endif; ?>
+        <ul class="m2e-livechat__channels">
+            <?php foreach ($channels as $channel): ?>
+                <li class="m2e-livechat__channel-item">
+                    <a class="m2e-livechat__channel-link"
+                       href="<?= $escaper->escapeUrl($channel['href']) ?>"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       style="color: <?= $escaper->escapeHtmlAttr($bgColor) ?>;">
+                        <svg class="m2e-livechat__channel-icon"
+                             viewBox="0 0 24 24"
+                             aria-hidden="true"
+                             style="fill: <?= $escaper->escapeHtmlAttr($bgColor) ?>;">
+                            <?= /* @noEscape */ $channelIcons[$channel['code']] ?? '' ?>
+                        </svg>
+                        <span><?= $escaper->escapeHtml($channel['label']) ?></span>
+                    </a>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    </div>
+</div>
+<script>
+    function mage2expertLiveChat() {
+        return {
+            open: false,
+            ariaExpanded() {
+                return this.open ? 'true' : 'false';
+            },
+            setOpen(open) {
+                this.open = open;
+                <?php /* toggled directly (not x-show) so focus can move into the panel right away */ ?>
+                this.$refs.panel.hidden = !open;
+            },
+            toggle() {
+                this.setOpen(!this.open);
+                if (this.open) {
+                    const firstLink = this.$refs.panel.querySelector('a');
+                    if (firstLink) {
+                        firstLink.focus();
+                    }
+                }
+            },
+            closeAndFocus() {
+                if (!this.open) {
+                    return;
+                }
+                this.setOpen(false);
+                this.$refs.launcher.focus();
+            }
+        };
+    }
+
+    window.addEventListener('alpine:init', () => Alpine.data('mage2expertLiveChat', mage2expertLiveChat), {once: true});
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>
